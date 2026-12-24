@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: If you use this code or its results, please cite the paper.
+title: "Explanation-drift reproduction package"
+type: software
+authors:
+  - given-names: Aadi
+    family-names: Joshi
+  - given-names: Manav S.
+    family-names: Sharma
+  - given-names: Tanvesh
+    family-names: Deshmukh
+  - given-names: Yash
+    family-names: Suryawanshi
+repository-code: "https://github.com/aadi-joshi/explanation-drift"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Regime-Aware Explanation Drift: Measuring and Stabilizing Temporal Attribution Instability in Financial Forecasting"
+  authors:
+    - given-names: Aadi
+      family-names: Joshi
+    - given-names: Manav S.
+      family-names: Sharma
+    - given-names: Tanvesh
+      family-names: Deshmukh
+    - given-names: Yash
+      family-names: Suryawanshi
+  collection-title: "International Conference on Intelligent and Innovative Technologies in Computing, Electrical and Electronics (ICIITCEE)"
+  year: 2027
+  status: in-press
