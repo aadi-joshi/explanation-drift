@@ -1,0 +1,19 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  paper-numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Compare the paper's numbers with the stored results
+        run: python check_paper_numbers.py
+      - name: Draw the figures
+        run: python make_figures.py --figures rerun/figures
+      - name: Run the pipeline on tiny models
+        run: python run_experiments.py --out rerun/smoke --assets core10 --smoke
