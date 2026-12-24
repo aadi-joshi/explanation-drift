@@ -1,0 +1,20 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{newtxtext,newtxmath}\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=3.2mm,
+  box/.style={draw=black!55, line width=0.5pt, rounded corners=1.5pt, align=center,
+              font=\scriptsize, inner sep=2.5pt, minimum height=11mm, text width=19.5mm, fill=black!3},
+  hl/.style={box, fill=blue!7, draw=blue!55!black},
+  arr/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, black!70}]
+\node[box] (data) {Daily prices\\15 assets\\2015--2026};
+\node[box, right=of data] (feat) {25 features,\\30-day window,\\vol.\ percentile $v_t$};
+\node[box, right=of feat] (model) {XGBoost (TreeSHAP)\\LSTM (grad$\times$input, IG)};
+\node[hl, right=of model] (agg) {Sum $|e_t|$ over lags\\$\rightarrow$ 25 feature\\importances};
+\node[hl, right=of agg] (drift) {SKL drift $D_t$\\day $t{-}1$ vs.\ $t$};
+\node[hl, right=of drift] (adj) {Input adjustment\\$D_t$ vs.\ $\|\Delta x_t\|$\\(fit on validation)};
+\node[box, right=of adj] (use) {Alerts on adjusted\\drift; smoothing\\for quiet reports};
+\draw[arr] (data) -- (feat); \draw[arr] (feat) -- (model); \draw[arr] (model) -- (agg);
+\draw[arr] (agg) -- (drift); \draw[arr] (drift) -- (adj); \draw[arr] (adj) -- (use);
+\end{tikzpicture}
+\end{document}
